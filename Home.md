@@ -6,7 +6,7 @@ The main features are the `Server` and `Client` classes, which are completely in
 On top of those abstract behavioural descriptions, a set of pre-configured implementations is already developed, in order to offer complete freedom in choosing the best solution for any possible scenario.
 For example, `ConnectionServer` is the container class for any possible server implementation that relies on a TCP socket-based communication, with `HttpServer` and `DatabaseServer` being just a couple of the high-level implementations already built-in inside this framework.
 
-## Before use
+# Before use
 > [!WARNING] 
 > **DISCLAIMER** - Educational purpose
 > 
@@ -17,7 +17,7 @@ For example, `ConnectionServer` is the container class for any possible server i
 > Further implementations of this framework **may** include production-ready solutions.
 > See the [Changelog]() for a *full list* of official releases.
 
-## Overview
+# Overview
 The entire project is built with a couple of basic objectives:
 * *Modularity*: the ability of building small, re-usable, interchangable components that allow for custom server architectures to be created at any time
 * *Separation*: the integration of small, specified components that describe the general behaviour, and specific implementations for every component with specific needs (transport protocols, message scheme...)
@@ -31,7 +31,7 @@ Another fundamental focus point of this project is being **independent** and **f
 This means that everything that is needed to handle the architecture development is provided inside this package, as a standalone dependency that doesn't rely on any external component.
 Dependency managers (such as Maven or Gradle) are thus not needed to work with this framework, leaving out all of the problems related to specific configuration files or missing classes.
 
-## Features
+# Features
 > [!NOTE]
 > This feature list is relative to the latest release, and is frequently subject to change whenever a new implementation is ready.
 > Refer to the [Changelog]() to see the *full list* of implemented features.
