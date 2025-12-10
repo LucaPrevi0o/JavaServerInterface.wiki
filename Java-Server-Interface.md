@@ -1,4 +1,3 @@
-# JavaServerInterface
 The `JavaServerInterface` package provides an extensible and protocol-independent framework for client/server application development.
 
 The main focus of this framework is offering a set of tools that can be implemented in any real-case scenario, regardless of the protocol, the transport layer, and the type of data that is handled inside the communication system.
