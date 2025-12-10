@@ -91,7 +91,7 @@ This wiki is organized to guide you through JSI systematically:
 ## Cross-References
 
 Throughout this wiki, you'll find links to:
-- **Source code** in the [`jsi/`](../blob/main/jsi/) directory
+- **Source code** in the [`jsi/`](../blob/main) directory
 - **Related wiki pages** for deeper dives into specific topics
 - **Example implementations** in the repository
 
