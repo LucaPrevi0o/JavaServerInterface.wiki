@@ -23,7 +23,7 @@
 
 ---
 
-# 📖 By Topic
+# By Topic
 
 **HTTP Development**
 - [HTTP Server](HTTP-Server)
