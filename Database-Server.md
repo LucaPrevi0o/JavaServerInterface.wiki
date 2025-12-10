@@ -20,12 +20,12 @@
 ```
 
 **Key Files:**
-- [`jsi/connection/database/DatabaseServer.java`](../blob/main/jsi/connection/database/DatabaseServer.java) - Server orchestration
-- [`jsi/connection/database/DatabaseEngine.java`](../blob/main/jsi/connection/database/DatabaseEngine.java) - Query execution
-- [`jsi/connection/database/StorageEngine.java`](../blob/main/jsi/connection/database/StorageEngine.java) - Persistence interface
-- [`jsi/connection/database/json/JsonStorageEngine.java`](../blob/main/jsi/connection/database/json/JsonStorageEngine.java) - JSON persistence
-- [`jsi/connection/database/xml/XmlStorageEngine.java`](../blob/main/jsi/connection/database/xml/XmlStorageEngine.java) - XML persistence
-- [`jsi/connection/database/mysql/MySqlServer.java`](../blob/main/jsi/connection/database/mysql/MySqlServer.java) - MySQL implementation
+- [`connection/database/DatabaseServer.java`](../blob/main/connection/database/DatabaseServer.java) - Server orchestration
+- [`connection/database/DatabaseEngine.java`](../blob/main/connection/database/DatabaseEngine.java) - Query execution
+- [`connection/database/StorageEngine.java`](../blob/main/connection/database/StorageEngine.java) - Persistence interface
+- [`connection/database/json/JsonStorageEngine.java`](../blob/main/connection/database/json/JsonStorageEngine.java) - JSON persistence
+- [`connection/database/xml/XmlStorageEngine.java`](../blob/main/connection/database/xml/XmlStorageEngine.java) - XML persistence
+- [`connection/database/mysql/MySqlServer.java`](../blob/main/connection/database/mysql/MySqlServer.java) - MySQL implementation
 
 ---
 
@@ -184,7 +184,7 @@ public abstract class StorageEngine {
 
 ### Field: Column Data
 
-**File:** [`jsi/connection/database/Field.java`](../blob/main/jsi/connection/database/Field.java)
+**File:** [`connection/database/Field.java`](../blob/main/connection/database/Field.java)
 
 ```java
 public class Field {
@@ -246,7 +246,7 @@ List<List<Field>> users = Arrays.asList(
 
 ### Query Interface
 
-**File:** [`jsi/connection/database/query/Query.java`](../blob/main/jsi/connection/database/query/Query.java)
+**File:** [`connection/database/query/Query.java`](../blob/main/connection/database/query/Query.java)
 
 ```java
 public abstract class Query implements Request {
@@ -268,7 +268,7 @@ public abstract class Query implements Request {
 
 ### QueryType: Operation Classification
 
-**File:** [`jsi/connection/database/query/QueryType.java`](../blob/main/jsi/connection/database/query/QueryType.java)
+**File:** [`connection/database/query/QueryType.java`](../blob/main/connection/database/query/QueryType.java)
 
 ```java
 public interface QueryType {
@@ -286,7 +286,7 @@ public interface QueryType {
 
 ### QueryCondition: WHERE Clause
 
-**File:** [`jsi/connection/database/query/QueryCondition.java`](../blob/main/jsi/connection/database/query/QueryCondition.java)
+**File:** [`connection/database/query/QueryCondition.java`](../blob/main/connection/database/query/QueryCondition.java)
 
 ```java
 public class QueryCondition {
@@ -329,7 +329,7 @@ QueryCondition complex = new QueryCondition(
 
 ### QueryResult: Response
 
-**File:** [`jsi/connection/database/query/QueryResult.java`](../blob/main/jsi/connection/database/query/QueryResult.java)
+**File:** [`connection/database/query/QueryResult.java`](../blob/main/connection/database/query/QueryResult.java)
 
 ```java
 public class QueryResult implements Response {
@@ -361,7 +361,7 @@ public class QueryResult implements Response {
 
 ### JsonStorageEngine
 
-**File:** [`jsi/connection/database/json/JsonStorageEngine.java`](../blob/main/jsi/connection/database/json/JsonStorageEngine.java)
+**File:** [`connection/database/json/JsonStorageEngine.java`](../blob/main/connection/database/json/JsonStorageEngine.java)
 
 Stores data in JSON files, one file per collection.
 
@@ -422,7 +422,7 @@ List<List<Field>> results = storage.read("users", null);
 
 ### XmlStorageEngine
 
-**File:** [`jsi/connection/database/xml/XmlStorageEngine.java`](../blob/main/jsi/connection/database/xml/XmlStorageEngine.java)
+**File:** [`connection/database/xml/XmlStorageEngine.java`](../blob/main/connection/database/xml/XmlStorageEngine.java)
 
 Stores data in XML files, one file per collection.
 
@@ -535,7 +535,7 @@ public class PostgresStorageEngine extends StorageEngine {
 
 ### MySqlServer
 
-**File:** [`jsi/connection/database/mysql/MySqlServer.java`](../blob/main/jsi/connection/database/mysql/MySqlServer.java)
+**File:** [`connection/database/mysql/MySqlServer.java`](../blob/main/connection/database/mysql/MySqlServer.java)
 
 ```java
 public class MySqlServer extends DatabaseServer {
@@ -557,7 +557,7 @@ public class MySqlServer extends DatabaseServer {
 
 ### MySqlQuery
 
-**File:** [`jsi/connection/database/mysql/query/MySqlQuery.java`](../blob/main/jsi/connection/database/mysql/query/MySqlQuery.java)
+**File:** [`connection/database/mysql/query/MySqlQuery.java`](../blob/main/connection/database/mysql/query/MySqlQuery.java)
 
 Parses MySQL-specific SQL syntax:
 
@@ -602,10 +602,10 @@ DELETE FROM users WHERE id = 123
 ### MySQL Parsers
 
 **Supporting classes:**
-- [`MySqlConditionParser.java`](../blob/main/jsi/connection/database/mysql/parser/MySqlConditionParser.java) - Parses WHERE clauses
-- [`MySqlFieldsExtractor.java`](../blob/main/jsi/connection/database/mysql/parser/MySqlFieldsExtractor.java) - Extracts field names/values
-- [`MySqlTableNameExtractor.java`](../blob/main/jsi/connection/database/mysql/parser/MySqlTableNameExtractor.java) - Extracts table names
-- [`MySqlValueParser.java`](../blob/main/jsi/connection/database/mysql/parser/MySqlValueParser.java) - Parses SQL values
+- [`MySqlConditionParser.java`](../blob/main/connection/database/mysql/parser/MySqlConditionParser.java) - Parses WHERE clauses
+- [`MySqlFieldsExtractor.java`](../blob/main/connection/database/mysql/parser/MySqlFieldsExtractor.java) - Extracts field names/values
+- [`MySqlTableNameExtractor.java`](../blob/main/connection/database/mysql/parser/MySqlTableNameExtractor.java) - Extracts table names
+- [`MySqlValueParser.java`](../blob/main/connection/database/mysql/parser/MySqlValueParser.java) - Parses SQL values
 
 ---
 

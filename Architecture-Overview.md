@@ -44,7 +44,7 @@ This flexibility means JSI adapts to your needs rather than forcing you into a s
 
 ### Layer 1: Foundation Layer
 
-**File:** [`jsi/Server.java`](../blob/main/jsi/Server.java)
+**File:** [`Server.java`](../blob/main/Server.java)
 
 The absolute minimum abstraction. This layer defines what **any** server must do, regardless of transport or protocol:
 
@@ -75,7 +75,7 @@ public abstract class Server {
 
 ### Layer 2: Transport Layer
 
-**File:** [`jsi/connection/ConnectionServer.java`](../blob/main/jsi/connection/ConnectionServer.java)
+**File:** [`connection/ConnectionServer.java`](../blob/main/connection/ConnectionServer.java)
 
 Adds **TCP connection management** on top of the foundation:
 
@@ -130,8 +130,8 @@ Each client connection runs in its own thread, allowing concurrent request handl
 ### Layer 3: Protocol Layer
 
 **Files:** 
-- [`jsi/connection/http/HttpServer.java`](../blob/main/jsi/connection/http/HttpServer.java)
-- [`jsi/connection/database/DatabaseServer.java`](../blob/main/jsi/connection/database/DatabaseServer.java)
+- [`connection/http/HttpServer.java`](../blob/main/connection/http/HttpServer.java)
+- [`connection/database/DatabaseServer.java`](../blob/main/connection/database/DatabaseServer.java)
 
 Implements **specific application protocols** on top of the transport layer:
 

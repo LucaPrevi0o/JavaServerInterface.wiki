@@ -12,10 +12,10 @@ The foundation of JSI rests on four fundamental abstractions: `Server`, `Client`
              ▲                                ▲
              │                                │
       ConnectionClient                  ConnectionServer
-     (TCP transport)                   (TCP transport)
+      (TCP transport)                   (TCP transport)
              │                                │
         DatabaseClient                   HttpServer
-      (database queries)             (HTTP protocol)
+      (database queries)               (HTTP protocol)
 ```
 
 These abstractions create a **protocol-agnostic framework** where the same patterns work for HTTP, databases, game servers, or any custom protocol.
@@ -24,7 +24,7 @@ These abstractions create a **protocol-agnostic framework** where the same patte
 
 ## Server Abstraction
 
-**File:** [`jsi/Server.java`](../blob/main/jsi/Server.java)
+**File:** [`Server.java`](../blob/main/Server.java)
 
 The `Server` class is the **purest abstraction** in JSI. It defines what any server must do, with zero assumptions about transport or protocol.
 
@@ -127,7 +127,7 @@ public class LoggingHttpServer extends HttpServer {
 
 ## Client Abstraction
 
-**File:** [`jsi/Client.java`](../blob/main/jsi/Client.java)
+**File:** [`Client.java`](../blob/main/Client.java)
 
 The `Client` class is the minimal abstraction for entities that communicate with servers.
 
@@ -152,7 +152,7 @@ Rather than forcing a specific pattern, JSI provides concrete implementations:
 
 ### ConnectionClient: TCP Client Implementation
 
-**File:** [`jsi/ConnectionClient.java`](../blob/main/jsi/ConnectionClient.java)
+**File:** [`ConnectionClient.java`](../blob/main/ConnectionClient.java)
 
 ```java
 public abstract class ConnectionClient extends Client {
@@ -188,7 +188,7 @@ public abstract class ConnectionClient extends Client {
 
 ### DatabaseClient: Specialized Client
 
-**File:** [`jsi/DatabaseClient.java`](../blob/main/jsi/DatabaseClient.java)
+**File:** [`DatabaseClient.java`](../blob/main/DatabaseClient.java)
 
 ```java
 public abstract class DatabaseClient extends ConnectionClient {
@@ -212,7 +212,7 @@ Adds database-specific semantics (query execution) on top of TCP transport.
 
 ## Request Abstraction
 
-**File:** [`jsi/Request.java`](../blob/main/jsi/Request.java)
+**File:** [`Request.java`](../blob/main/Request.java)
 
 Represents any message sent from client to server.
 
@@ -241,7 +241,7 @@ The `Request` interface defines **only what's universal**: the ability to serial
 
 #### HttpRequest
 
-**File:** [`jsi/connection/http/HttpRequest.java`](../blob/main/jsi/connection/http/HttpRequest.java)
+**File:** [`connection/http/HttpRequest.java`](../blob/main/connection/http/HttpRequest.java)
 
 ```java
 public class HttpRequest implements Request {
@@ -279,7 +279,7 @@ String id = request.getParameter("id");    // "123"
 
 #### Query (Database Request)
 
-**File:** [`jsi/connection/database/query/Query.java`](../blob/main/jsi/connection/database/query/Query.java)
+**File:** [`connection/database/query/Query.java`](../blob/main/connection/database/query/Query.java)
 
 ```java
 public abstract class Query implements Request {
@@ -312,7 +312,7 @@ QueryCondition condition = query.getCondition();    // id = 123
 
 ## Response Abstraction
 
-**File:** [`jsi/Response.java`](../blob/main/jsi/Response.java)
+**File:** [`Response.java`](../blob/main/Response.java)
 
 Represents any message sent from server back to client.
 
@@ -337,7 +337,7 @@ public interface Response {
 
 #### HttpResponse
 
-**File:** [`jsi/connection/http/HttpResponse.java`](../blob/main/jsi/connection/http/HttpResponse.java)
+**File:** [`connection/http/HttpResponse.java`](../blob/main/connection/http/HttpResponse.java)
 
 ```java
 public class HttpResponse implements Response {
@@ -378,7 +378,7 @@ HttpResponse response = new HttpResponse(responseType, headers, body);
 
 #### QueryResult (Database Response)
 
-**File:** [`jsi/connection/database/query/QueryResult.java`](../blob/main/jsi/connection/database/query/QueryResult.java)
+**File:** [`connection/database/query/QueryResult.java`](../blob/main/connection/database/query/QueryResult.java)
 
 ```java
 public class QueryResult implements Response {

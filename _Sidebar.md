@@ -18,7 +18,7 @@
 
 # Quick Links
 - [Main Repository](https://github.com/LucaPrevi0o/JavaServerInterface)
-- [Source Code](https://github.com/LucaPrevi0o/JavaServerInterface/tree/master/jsi)
+- [Source Code](https://github.com/LucaPrevi0o/JavaServerInterface/tree/master)
 - [Examples](https://github.com/LucaPrevi0o/JavaServerInterface/tree/master)
 
 ---

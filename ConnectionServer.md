@@ -16,11 +16,11 @@
 └─────────────────────────────────────┘
 ```
 
-**File:** [`jsi/connection/ConnectionServer.java`](../blob/main/jsi/connection/ConnectionServer.java)
+**File:** [`connection/ConnectionServer.java`](../blob/main/connection/ConnectionServer.java)
 
 ---
 
-## 🏗️ Class Structure
+## Class Structure
 
 ### Complete Implementation
 
@@ -147,27 +147,27 @@ new Thread(() -> {
 **Threading model:**
 ```
 Main Thread              Client Thread 1        Client Thread 2
-    │                           │                      │
-    ├──accept()────────────────►│                      │
-    │   (spawns thread)          ├─ parse request      │
-    │                            ├─ handle request     │
-    ├──accept()───────────────────────────────────────►│
-    │   (spawns thread)          ├─ send response      │   ├─ parse request
-    │                            └─ close socket       │   ├─ handle request
-    ├──accept()                                        │   ├─ send response
-    .   (blocked)                                      │   └─ close socket
-    .                                                  .
+    │                           │                     │
+    ├──accept()────────────────►│                     │
+    │   (spawns thread)         ├─ parse request      │
+    │                           ├─ handle request     │
+    ├──accept()──────────────────────────────────────►│
+    │   (spawns thread)         ├─ send response      ├─ parse request
+    │                           └─ close socket       ├─ handle request
+    ├──accept()                                       ├─ send response
+    .   (blocked)                                     └─ close socket
+    .                                                 .
 ```
 
 **Benefits:**
-- ✅ Simple to understand and implement
-- ✅ Each client is isolated (crash doesn't affect others)
-- ✅ Natural request/response pairing
+- Simple to understand and implement
+- Each client is isolated (crash doesn't affect others)
+- Natural request/response pairing
 
 **Limitations:**
-- ❌ One thread per connection (doesn't scale to thousands of connections)
-- ❌ Thread creation overhead
-- ❌ No connection pooling or reuse
+- One thread per connection (doesn't scale to thousands of connections)
+- Thread creation overhead
+- No connection pooling or reuse
 
 ### 4. Request/Response Pipeline
 
@@ -433,9 +433,9 @@ public void start() {
 ```
 
 **Benefits:**
-- ✅ Limits concurrent threads
-- ✅ Reuses threads (no creation overhead)
-- ✅ Bounded resource usage
+- Limits concurrent threads
+- Reuses threads (no creation overhead)
+- Bounded resource usage
 
 ### Connection Lifecycle
 

@@ -8,4 +8,4 @@ Made for learning | [Report Issues](https://github.com/LucaPrevi0o/JavaServerInt
 
 ---
 
-*Last updated: December 2025 | JSI v1.0*
+*Last updated: December 2025 | **JSI v1.0***

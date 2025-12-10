@@ -97,7 +97,7 @@ Throughout this wiki, you'll find links to:
 
 ## License
 
-JSI is licensed under **CC BY-NC-SA 4.0** - free for educational and non-commercial use. See [LICENSE](../blob/main/jsi/LICENSE-CC-BY-NC-SA) for details.
+JSI is licensed under **CC BY-NC-SA 4.0** - free for educational and non-commercial use. See [LICENSE](../blob/main/LICENSE-CC-BY-NC-SA) for details.
 
 ## Contributing
 

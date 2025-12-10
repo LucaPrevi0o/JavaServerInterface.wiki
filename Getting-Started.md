@@ -12,9 +12,11 @@ This guide will help you get up and running with Java Server Interface quickly.
 
 ### Clone the Repository
 
+Use the following command to clone the GitHub repository inside the `jsi` root package folder:
+
 ```bash
-git clone https://github.com/LucaPrevi0o/JavaServerInterface.git
-cd JavaServerInterface
+git clone https://github.com/LucaPrevi0o/JavaServerInterface.git jsi
+cd jsi
 ```
 
 ### Build the Project
@@ -225,7 +227,6 @@ Ensure static file paths are relative to the project root:
 project/
 ├── static/
 │   └── index.html
-├── jsi/
 └── MyServer.java
 ```
 
@@ -244,4 +245,4 @@ Make sure you're in the project root directory when running `./jmake`.
 
 ---
 
-**Questions?** Check the [main README](../blob/main/README.md) or explore the [source code](../blob/main/jsi/).
+**Questions?** Check the [main README](../blob/main/README.md) or explore the [source code](../blob/main/).

@@ -17,10 +17,10 @@
 ```
 
 **Files:**
-- [`jsi/connection/http/HttpServer.java`](../blob/main/jsi/connection/http/HttpServer.java) - Main server class
-- [`jsi/connection/http/Route.java`](../blob/main/jsi/connection/http/Route.java) - Routing annotation
-- [`jsi/connection/http/HttpRequest.java`](../blob/main/jsi/connection/http/HttpRequest.java) - Request model
-- [`jsi/connection/http/HttpResponse.java`](../blob/main/jsi/connection/http/HttpResponse.java) - Response model
+- [`connection/http/HttpServer.java`](../blob/main/connection/http/HttpServer.java) - Main server class
+- [`connection/http/Route.java`](../blob/main/connection/http/Route.java) - Routing annotation
+- [`connection/http/HttpRequest.java`](../blob/main/connection/http/HttpRequest.java) - Request model
+- [`connection/http/HttpResponse.java`](../blob/main/connection/http/HttpResponse.java) - Response model
 
 ---
 
@@ -111,7 +111,7 @@ project/
 │   ├── index.html
 │   ├── contact.html
 │   └── about.html
-├── jsi/
+├── 
 └── MyWebServer.java
 ```
 
@@ -180,7 +180,7 @@ protected Response createHtmlResponse(HttpResponseType type, String content) {
 
 ### HttpRequest Class
 
-**File:** [`jsi/connection/http/HttpRequest.java`](../blob/main/jsi/connection/http/HttpRequest.java)
+**File:** [`connection/http/HttpRequest.java`](../blob/main/connection/http/HttpRequest.java)
 
 ```java
 public class HttpRequest implements Request {
@@ -231,7 +231,7 @@ HttpRequestType type = request.getHttpRequestType();  // GET
 
 ### Supported Request Types
 
-**File:** [`jsi/connection/http/request/HttpRequestType.java`](../blob/main/jsi/connection/http/request/HttpRequestType.java)
+**File:** [`connection/http/request/HttpRequestType.java`](../blob/main/connection/http/request/HttpRequestType.java)
 
 ```java
 public enum HttpRequestType {
@@ -272,7 +272,7 @@ public HttpResponse handleUsers(HttpRequest request) {
 
 ### HttpResponse Class
 
-**File:** [`jsi/connection/http/HttpResponse.java`](../blob/main/jsi/connection/http/HttpResponse.java)
+**File:** [`connection/http/HttpResponse.java`](../blob/main/connection/http/HttpResponse.java)
 
 ```java
 public class HttpResponse implements Response {
@@ -295,7 +295,7 @@ public class HttpResponse implements Response {
 
 ### Response Types
 
-**File:** [`jsi/connection/http/response/HttpResponseType.java`](../blob/main/jsi/connection/http/response/HttpResponseType.java)
+**File:** [`connection/http/response/HttpResponseType.java`](../blob/main/connection/http/response/HttpResponseType.java)
 
 ```java
 public enum HttpResponseType implements ResponseType {
@@ -376,7 +376,7 @@ Ready to handle requests
 
 ### Internal Route Handling
 
-**File:** [`jsi/connection/http/HttpServer.java`](../blob/main/jsi/connection/http/HttpServer.java)
+**File:** [`connection/http/HttpServer.java`](../blob/main/connection/http/HttpServer.java)
 
 ```java
 public class HttpServer extends ConnectionServer {
