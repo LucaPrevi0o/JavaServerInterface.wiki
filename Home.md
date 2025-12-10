@@ -1,12 +1,8 @@
-The `JavaServerInterface` package provides an extensible and protocol-independent framework for client/server application development.
+# Java Server Interface Wiki
 
-The main focus of this framework is offering a set of tools that can be implemented in any real-case scenario, regardless of the protocol, the transport layer, and the type of data that is handled inside the communication system.
-The main features are the `Server` and `Client` classes, which are completely independent of any implementation detail, and provide only the main functionality that any server or client should have: **send** and **receive** messages.
+Welcome to the **Java Server Interface (JSI)** documentation! This framework provides a highly modular, protocol-agnostic foundation for building custom server implementations in Java.
 
-On top of those abstract behavioural descriptions, a set of pre-configured implementations is already developed, in order to offer complete freedom in choosing the best solution for any possible scenario.
-For example, `ConnectionServer` is the container class for any possible server implementation that relies on a TCP socket-based communication, with `HttpServer` and `DatabaseServer` being just a couple of the high-level implementations already built-in inside this framework.
-
-# Before use
+## Before use
 > [!WARNING] 
 > **DISCLAIMER** - Educational purpose
 > 
@@ -17,26 +13,101 @@ For example, `ConnectionServer` is the container class for any possible server i
 > Further implementations of this framework **may** include production-ready solutions.
 > See the [Changelog]() for a *full list* of official releases.
 
-# Overview
-The entire project is built with a couple of basic objectives:
-* *Modularity*: the ability of building small, re-usable, interchangable components that allow for custom server architectures to be created at any time
-* *Separation*: the integration of small, specified components that describe the general behaviour, and specific implementations for every component with specific needs (transport protocols, message scheme...)
-* *Abstraction* and *inheritance*: the vast majority of the pre-defined components is declared as abstract, in order to generalize the behaviour as much as possible, leaving only the implementation-specific features to the concrete instances of every component (usually as required methods, inherited from the abstract interface)
+## Table of Contents
 
-In this way, the user is just left with the task of creating the business logic for the server-based application, without needing to think to the implementation details at any time.
-For this reason, when a simple architecture (such as an HTTP route-based server) is needed, the development is as simple as implementing the application logic for the single routes.
-When a custom architecture is needed, though, a specific implementation for the architecture can be developed in a short time, handling just the specific details of the required component, without needing to describe from scratch the whole server instance.
+### Getting Started
+- **[Getting Started](Getting-Started)** - Quick start guide with installation and basic examples
+- **[Architecture Overview](Architecture-Overview)** - Understanding the layered design philosophy
 
-Another fundamental focus point of this project is being **independent** and **fully-contained**.
-This means that everything that is needed to handle the architecture development is provided inside this package, as a standalone dependency that doesn't rely on any external component.
-Dependency managers (such as Maven or Gradle) are thus not needed to work with this framework, leaving out all of the problems related to specific configuration files or missing classes.
+### Core Framework
+- **[Core Abstractions](Core-Abstractions)** - The foundational `Server`, `Client`, `Request`, and `Response` interfaces
+- **[ConnectionServer](ConnectionServer)** - TCP connection handling with Java's `Socket` API
 
-# Features
-> [!NOTE]
-> This feature list is relative to the latest release, and is frequently subject to change whenever a new implementation is ready.
-> Refer to the [Changelog]() to see the *full list* of implemented features.
+### Protocol Implementations
+- **[HTTP Server](HTTP-Server)** - Annotation-based routing and static file serving
+- **[Database Server](Database-Server)** - Query execution, storage engines, and MySQL implementation
 
-A list of already implemented solutions within this framework is:
-* Route-based HTTP server for static or dynamic HTML responses
-* MySQL-specific database handler
+### Advanced Topics
+- **[Extensibility Guide](Extensibility-Guide)** - Creating custom protocols and storage engines
+- **[Design Patterns](Design-Patterns)** - SOLID principles applied in JSI
+
+## What is JSI?
+
+Java Server Interface is a **teaching framework** that demonstrates how to build server applications from first principles. Instead of hiding complexity behind abstractions, JSI exposes the building blocks and shows you how they fit together.
+
+### Key Features
+
+- **Layered Architecture**: Three distinct abstraction layers (Generic Server → Transport → Protocol)
+- **Maximum Modularity**: Every component is independently replaceable
+- **Protocol Agnostic**: Build HTTP, database, game servers, or anything custom
+- **Zero Dependencies**: Pure Java with no external libraries
+- **Educational**: Clear code structure designed for learning
+
+## Architecture at a Glance
+
+```
+┌─────────────────────────────────────┐
+│  Layer 3: Protocol Layer            │  ← HttpServer, DatabaseServer
+│  (Application Logic)                │     Your custom protocol here
+├─────────────────────────────────────┤
+│  Layer 2: Transport Layer           │  ← ConnectionServer
+│  (TCP/Socket Management)            │     Thread-per-client model
+├─────────────────────────────────────┤
+│  Layer 1: Server Foundation         │  ← Server (abstract base)
+│  (Lifecycle & Hooks)                │     start(), stop(), hooks
+└─────────────────────────────────────┘
+```
+
+Each layer can be used independently or combined for maximum flexibility.
+
+## Quick Example
+
+```java
+import jsi.connection.http.*;
+
+public class MyWebServer extends HttpServer {
+    public MyWebServer(int port) { super(port); }
+    
+    @Route(path = "/")
+    public HttpResponse home(HttpRequest request) {
+        return createHtmlResponse(HttpResponseType.OK, 
+            "<h1>Hello, World!</h1>");
+    }
+    
+    public static void main(String[] args) {
+        new MyWebServer(8080).start();
+    }
+}
+```
+
+## Documentation Structure
+
+This wiki is organized to guide you through JSI systematically:
+
+1. **Start with [Getting Started](Getting-Started)** for installation and first examples
+2. **Read [Architecture Overview](Architecture-Overview)** to understand the design philosophy
+3. **Explore [Core Abstractions](Core-Abstractions)** to see the foundational building blocks
+4. **Dive into specific implementations**: [HTTP Server](HTTP-Server) or [Database Server](Database-Server)
+5. **Learn to extend**: [Extensibility Guide](Extensibility-Guide) shows how to build custom protocols
+
+## Cross-References
+
+Throughout this wiki, you'll find links to:
+- **Source code** in the [`jsi/`](../blob/main/jsi/) directory
+- **Related wiki pages** for deeper dives into specific topics
+- **Example implementations** in the repository
+
+## License
+
+JSI is licensed under **CC BY-NC-SA 4.0** - free for educational and non-commercial use. See [LICENSE](../blob/main/jsi/LICENSE-CC-BY-NC-SA) for details.
+
+## Contributing
+
+Found an issue or want to improve the documentation? Contributions are welcome! This framework is designed to be easy to understand and extend.
+
+---
+
+**New to JSI?** → Start with **[Getting Started](Getting-Started)**  
+**Want to understand the design?** → Read **[Architecture Overview](Architecture-Overview)**  
+**Ready to build?** → Check out **[HTTP Server](HTTP-Server)** or **[Database Server](Database-Server)**
 
