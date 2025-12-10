@@ -1,31 +1,29 @@
-# JSI Wiki
+# [Home](Home)
 
-## 🏠 [Home](Home)
+# Documentation
 
-## 📚 Documentation
-
-### Getting Started
+## Getting Started
 - [Installation & Quick Start](Getting-Started)
 
-### Architecture
+## Architecture
 - [Architecture Overview](Architecture-Overview)
 - [Core Abstractions](Core-Abstractions)
 
-### Components
+## Components
 - [ConnectionServer](ConnectionServer)
 - [HTTP Server](HTTP-Server)
 - [Database Server](Database-Server)
 
 ---
 
-## 🔗 Quick Links
+# Quick Links
 - [Main Repository](https://github.com/LucaPrevi0o/JavaServerInterface)
 - [Source Code](https://github.com/LucaPrevi0o/JavaServerInterface/tree/master/jsi)
 - [Examples](https://github.com/LucaPrevi0o/JavaServerInterface/tree/master)
 
 ---
 
-## 📖 By Topic
+# 📖 By Topic
 
 **HTTP Development**
 - [HTTP Server](HTTP-Server)
