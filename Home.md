@@ -1,3 +1,5 @@
+# Home - Java Server Interface (JSI)
+
 Welcome to the **Java Server Interface (JSI)** documentation! This framework provides a highly modular, protocol-agnostic foundation for building custom server implementations in Java.
 
 ## Before use
